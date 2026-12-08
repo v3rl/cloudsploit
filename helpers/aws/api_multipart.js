@@ -66,6 +66,12 @@ var calls = [
                 paginate: 'NextToken'
             }
         },
+        Amp: {
+            listWorkspaces: {
+                property: 'workspaces',
+                paginate: 'nextToken'
+            }
+        },
         Appflow: {
             listFlows: {
                 property: 'flows',
@@ -199,6 +205,10 @@ var calls = [
             listDomains: {
                 property: 'domains',
                 paginate: 'nextToken'
+            },
+            listRepositories: {
+                property: 'repositories',
+                paginate: 'nextToken'
             }
         },
         CodeStar: {
@@ -210,6 +220,16 @@ var calls = [
         CodeBuild: {
             listProjects: {
                 property: 'projects',
+                paginate: 'nextToken'
+            },
+            listBuilds: {
+                property: 'ids',
+                paginate: 'nextToken'
+            }
+        },
+        CodeCommit: {
+            listRepositories: {
+                property: 'repositories',
                 paginate: 'nextToken'
             }
         },
@@ -304,6 +324,9 @@ var calls = [
             listNotificationChannels: {
                 property: 'Channels',
                 paginate: 'NextToken'
+            },
+            describeServiceIntegration: {
+                property: 'ServiceIntegration'
             }
         },
         DirectConnect: {
@@ -329,6 +352,16 @@ var calls = [
             describeReplicationInstances: {
                 property: 'ReplicationInstances',
                 paginate: 'Marker'
+            },
+            describeEndpoints: {
+                property: 'Endpoints',
+                paginate: 'Marker'
+            }
+        },
+        Drs: {
+            describeReplicationConfigurationTemplates: {
+                property: 'items',
+                paginate: 'nextToken'
             }
         },
         DocDB: {
@@ -345,6 +378,10 @@ var calls = [
                         }
                     ]
                 }
+            },
+            describeDBClusterSnapshots: {
+                property: 'DBClusterSnapshots',
+                paginate: 'Marker'
             }
         },
         DynamoDB: {
@@ -375,7 +412,11 @@ var calls = [
                 paginate: 'NextToken'
             },
             describeAddresses: {
-                property: 'Addresses'
+                property: 'Addresses',
+                override: true
+            },
+            describeRegions: {
+                property: 'Regions'
             },
             describeVolumes: {
                 property: 'Volumes'
@@ -527,6 +568,10 @@ var calls = [
             describeReservedCacheNodes: {
                 property: 'ReservedCacheNodes',
                 paginate: 'Marker'
+            },
+            describeSnapshots: {
+                property: 'Snapshots',
+                paginate: 'Marker'
             }
         },
         ECR: {
@@ -571,14 +616,6 @@ var calls = [
             describeEnvironments: {
                 property: 'Environments',
                 paginate: 'NextToken'
-            }
-        },
-        ElasticTranscoder: {
-            // TODO: Pagination via NextPageToken and PageToken
-            listPipelines: {
-                property: 'Pipelines',
-                paginate: 'NextPageToken',
-                paginateReqProp: 'PageToken'
             }
         },
         ELB: {
@@ -631,11 +668,19 @@ var calls = [
             listForecastExportJobs: {
                 property: 'ForecastExportJobs',
                 paginate: 'NextToken'
+            },
+            listPredictors: {
+                property: 'Predictors',
+                paginate: 'NextToken'
             }
         },
         FSx: {
             describeFileSystems: {
                 property: 'FileSystems',
+                paginate: 'NextToken'
+            },
+            describeBackups: {
+                property: 'Backups',
                 paginate: 'NextToken'
             }
         },
@@ -711,6 +756,12 @@ var calls = [
             },
             generateCredentialReport: {
                 override: true
+            },
+            listSAMLProviders: {
+                property: 'SAMLProviderList'
+            },
+            listOpenIDConnectProviders: {
+                property: 'OpenIDConnectProviderList'
             }
         },
         IoTSiteWise: {
@@ -814,6 +865,20 @@ var calls = [
             describeClusters: {
                 property:'Clusters',
                 paginate:'NextToken'
+            },
+            describeSnapshots: {
+                property: 'Snapshots',
+                paginate: 'NextToken'
+            }
+        },
+        M2: {
+            listApplications: {
+                property: 'applications',
+                paginate: 'nextToken'
+            },
+            listEnvironments: {
+                property: 'environments',
+                paginate: 'nextToken'
             }
         },
         ManagedBlockchain: {
@@ -842,6 +907,10 @@ var calls = [
             describeDBInstances: {
                 property: 'DBInstances',
                 paginate: 'Marker'
+            },
+            describeDBClusterSnapshots: {
+                property: 'DBClusterSnapshots',
+                paginate: 'Marker'
             }
         },
         Organizations: {
@@ -862,10 +931,10 @@ var calls = [
                 paginate: 'nextToken'
             }
         },
-        QLDB: {
-            listLedgers: {
-                property: 'Ledgers',
-                paginate: 'NextToken'
+        Personalize: {
+            listSolutions: {
+                property: 'solutions',
+                paginate: 'nextToken'
             }
         },
         RDS: {
@@ -1028,6 +1097,26 @@ var calls = [
                     State: 'Active'
                 }
             },
+            listDocuments: {
+                property: 'DocumentIdentifiers',
+                paginate: 'NextToken',
+                params: {
+                    Filters: [
+                        {
+                            Key: 'Owner',
+                            Values: [
+                                'Self'
+                            ]
+                        }
+                    ]
+                }
+            },
+        },
+        StorageGateway: {
+            listGateways: {
+                property: 'Gateways',
+                paginate: 'Marker'
+            }
         },
         STS: {
             getCallerIdentity: {
@@ -1079,6 +1168,20 @@ var calls = [
         Translate: {
             listTextTranslationJobs: {
                 property: 'TextTranslationJobPropertiesList',
+                paginate: 'NextToken'
+            },
+            listTerminologies: {
+                property: 'TerminologyPropertiesList',
+                paginate: 'NextToken'
+            }
+        },
+        TranscribeService: {
+            listTranscriptionJobs: {
+                property: 'TranscriptionJobSummaries',
+                paginate: 'NextToken'
+            },
+            listMedicalTranscriptionJobs: {
+                property: 'MedicalTranscriptionJobSummaries',
                 paginate: 'NextToken'
             }
         },
@@ -1147,11 +1250,6 @@ var calls = [
                 paginateReqProp: 'Marker'
             },
             describeTargetGroups: {
-                property: 'TargetGroups',
-                paginate: 'NextMarker',
-                paginateReqProp: 'Marker'
-            },
-            describeTargetHealth: {
                 property: 'TargetGroups',
                 paginate: 'NextMarker',
                 paginateReqProp: 'Marker'
@@ -1400,6 +1498,26 @@ var postcalls = [
                 reliesOnService: 'codebuild',
                 reliesOnCall: 'listProjects',
                 override: true
+            },
+            batchGetBuilds: {
+                reliesOnService: 'codebuild',
+                reliesOnCall: 'listBuilds',
+                override: true
+            }
+        },
+        CodeArtifact: {
+            getRepositoryPermissionsPolicy: {
+                reliesOnService: 'codeartifact',
+                reliesOnCall: 'listRepositories',
+                override: true
+            }
+        },
+        CodeCommit: {
+            getRepository: {
+                reliesOnService: 'codecommit',
+                reliesOnCall: 'listRepositories',
+                filterKey: 'repositoryName',
+                filterValue: 'repositoryName'
             }
         },
         CodePipeline: {
@@ -1443,6 +1561,12 @@ var postcalls = [
                 reliesOnCall: 'describeDBClusters',
                 filterKey: 'ResourceName',
                 filterValue: 'DBClusterArn'
+            },
+            describeDBClusterParameters: {
+                reliesOnService: 'docdb',
+                reliesOnCall: 'describeDBClusters',
+                filterKey: 'DBClusterParameterGroupName',
+                filterValue: 'DBClusterParameterGroup'
             },
         },
         DynamoDB: {
@@ -1666,14 +1790,6 @@ var postcalls = [
                 override: true
             }
         },
-        ElasticTranscoder: {
-            listJobsByPipeline:  {
-                reliesOnService: 'elastictranscoder',
-                reliesOnCall: 'listPipelines',
-                filterKey: 'PipelineId',
-                filterValue: 'Id'
-            }
-        },
         ELB: {
             describeLoadBalancerPolicies: {
                 reliesOnService: 'elb',
@@ -1722,6 +1838,12 @@ var postcalls = [
                 reliesOnCall: 'listDatasets',
                 filterKey: 'DatasetArn',
                 filterValue: 'DatasetArn'
+            },
+            describePredictor: {
+                reliesOnService: 'forecastservice',
+                reliesOnCall: 'listPredictors',
+                filterKey: 'PredictorArn',
+                filterValue: 'PredictorArn'
             }
         },
         Glacier: {
@@ -1885,6 +2007,20 @@ var postcalls = [
                 filterValue: 'GroupName',
                 rateLimit: 200
             },
+            getSAMLProvider: {
+                reliesOnService: 'iam',
+                reliesOnCall: 'listSAMLProviders',
+                filterKey: 'SAMLProviderArn',
+                filterValue: 'Arn',
+                rateLimit: 200
+            },
+            getOpenIDConnectProvider: {
+                reliesOnService: 'iam',
+                reliesOnCall: 'listOpenIDConnectProviders',
+                filterKey: 'OpenIDConnectProviderArn',
+                filterValue: 'Arn',
+                rateLimit: 200
+            },
             listAttachedUserPolicies: {
                 reliesOnService: 'iam',
                 reliesOnCall: 'listUsers',
@@ -2018,7 +2154,7 @@ var postcalls = [
                 reliesOnCall: 'listFunctions',
                 filterKey: 'FunctionName',
                 filterValue: 'FunctionName',
-                rateLimit: 500, // it's not documented but experimentally 10/second works.
+                rateLimit: 500, // it's not documented but experimental 10/second works.
             },
             getFunction: {
                 reliesOnService: 'lambda',
@@ -2090,14 +2226,6 @@ var postcalls = [
                 reliesOnCall: 'listBots',
                 filterKey: 'botId',
                 filterValue: 'botId'
-            }
-        },
-        QLDB: {
-            describeLedger: {
-                reliesOnService: 'qldb',
-                reliesOnCall: 'listLedgers',
-                filterKey: 'Name',
-                filterValue: 'Name'
             }
         },
         ManagedBlockchain: {
@@ -2275,6 +2403,61 @@ var postcalls = [
             },
             sendIntegration: {
                 enabled: true
+            }
+        },
+        SSM: {
+            describeDocumentPermission: {
+                reliesOnService: 'ssm',
+                reliesOnCall: 'listDocuments',
+                override: true
+            }
+        },
+        StorageGateway: {
+            // Must stay first: the describe*FileShares calls below read its output
+            listFileShares: {
+                reliesOnService: 'storagegateway',
+                reliesOnCall: 'listGateways',
+                override: true
+            },
+            describeNFSFileShares: {
+                reliesOnService: 'storagegateway',
+                reliesOnCall: 'listFileShares',
+                override: true
+            },
+            describeSMBFileShares: {
+                reliesOnService: 'storagegateway',
+                reliesOnCall: 'listFileShares',
+                override: true
+            }
+        },
+        Personalize: {
+            describeSolution: {
+                reliesOnService: 'personalize',
+                reliesOnCall: 'listSolutions',
+                filterKey: 'solutionArn',
+                filterValue: 'solutionArn'
+            }
+        },
+        M2: {
+            getApplication: {
+                reliesOnService: 'm2',
+                reliesOnCall: 'listApplications',
+                filterKey: 'applicationId',
+                filterValue: 'applicationId'
+            },
+            getEnvironment: {
+                reliesOnService: 'm2',
+                reliesOnCall: 'listEnvironments',
+                filterKey: 'environmentId',
+                filterValue: 'environmentId'
+            }
+        },
+        Amp: {
+            describeWorkspace: {
+                reliesOnService: 'amp',
+                reliesOnCall: 'listWorkspaces',
+                filterKey: 'workspaceId',
+                filterValue: 'workspaceId'
             }
         },
     },

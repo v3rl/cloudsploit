@@ -3,7 +3,7 @@ var helpers = require('../../../helpers/aws');
 
 module.exports = {
     title: 'Security Hub No Active Findings',
-    category: 'Security Hub',
+    category: 'SecurityHub',
     domain: 'Management and Governance',
     severity: 'Medium',
     description: 'Ensure that Security Hub active findings do not exist in your AWS account.',
@@ -43,10 +43,10 @@ module.exports = {
                 var resource = describeHub.data.HubArn;
                 const getFindings = helpers.addSource(cache, source, ['securityhub', 'getFindings', region]);
 
-                if (!getFindings) {
+                if (!getFindings || !getFindings.data) {
                     helpers.addResult(results, 0, 'No active findings available', region, resource);
                     return rcb();
-                } else if (getFindings.err || !getFindings.data ) {
+                } else if (getFindings.err) {
                     helpers.addResult(results, 3, `Unable to get SecurityHub findings: ${helpers.addError(getFindings)}`, region, resource);
                 } else if (!getFindings.data.length) {
                     helpers.addResult(results, 0, 'No active findings available', region, resource);

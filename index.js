@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 const { ArgumentParser } = require('argparse');
-const engine = require('./engine');
+const { checkCompromisedPackages } = require('./helpers/npm/compromisedPackages');
 
 
 console.log(`
@@ -79,16 +79,30 @@ parser.add_argument('--run-asl', {
     help: 'When set, it will execute custom plugins.',
     action: 'store_false'
 });
+parser.add_argument('--check-compromised-packages', {
+    help: 'Check package-lock.json against known compromised npm package versions and exit. Does not run a cloud scan.',
+    action: 'store_true'
+});
+parser.add_argument('--lockfile', {
+    help: 'npm lockfile to read with --check-compromised-packages. Default: package-lock.json in this repository.'
+});
 
 let settings = parser.parse_args();
 let cloudConfig = {};
+
+if (settings.check_compromised_packages) {
+    process.exit(checkCompromisedPackages({
+        lockfile: settings.lockfile,
+        rootDir: __dirname
+    }));
+}
 
 // Now execute the scans using the defined configuration information.
 if (!settings.config) {
     settings.cloud = 'aws';
     // AWS will handle the default credential chain without needing a credential file
     console.log('INFO: No config file provided, using default AWS credential chain.');
-    return engine(cloudConfig, settings);
+    return require('./engine')(cloudConfig, settings);
 }
 
 // If "compliance=cis" is passed, turn into "compliance=cis1 and compliance=cis2"
@@ -276,4 +290,4 @@ if (settings.remediate && settings.remediate.length) {
 }
 
 // Now execute the scans using the defined configuration information.
-engine(cloudConfig, settings);
+require('./engine')(cloudConfig, settings);

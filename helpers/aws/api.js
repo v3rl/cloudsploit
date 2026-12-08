@@ -144,15 +144,6 @@ var serviceMap = {
             BridgeResourceNameIdentifier: 'DomainName', BridgeExecutionService: 'ES',
             BridgeCollectionService: 'es', DataIdentifier: 'DomainStatus',
         },
-    'QLDB':
-        {
-            enabled: true, isSingleSource: true, InvAsset: 'ledger', InvService: 'qldb',
-            InvResourceCategory: 'database', InvResourceType: 'qldb_ledger', BridgeServiceName: 'qldb',
-            BridgePluginCategoryName: 'QLDB', BridgeProvider: 'aws', BridgeCall: 'describeLedger',
-            BridgeArnIdentifier: 'Arn', BridgeIdTemplate: '', BridgeResourceType: 'ledger',
-            BridgeResourceNameIdentifier: 'Name', BridgeExecutionService: 'QLDB',
-            BridgeCollectionService: 'qldb', DataIdentifier: 'data',
-        },
     'DynamoDB':
         {
             enabled: true, isSingleSource: true, InvAsset: 'table', InvService: 'dynamodb',
@@ -216,6 +207,7 @@ var serviceMap = {
             BridgeResourceNameIdentifier: 'logGroupName', BridgeExecutionService: 'CloudWatchLogs',
             BridgeCollectionService: 'cloudwatchlogs', DataIdentifier: 'data',
         },
+
     'EventBridge':
         {
             enabled: true, isSingleSource: true, InvAsset: 'bus', InvService: 'eventbridge',
@@ -224,6 +216,15 @@ var serviceMap = {
             BridgeArnIdentifier: 'Arn', BridgeIdTemplate: '', BridgeResourceType: 'event-bus',
             BridgeResourceNameIdentifier: 'Name', BridgeExecutionService: 'EventBridge',
             BridgeCollectionService: 'eventbridge', DataIdentifier: 'data',
+        },
+    'ECR':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'registry', InvService: 'ecr',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'ecr_repository',
+            BridgeServiceName: 'ecr', BridgePluginCategoryName: 'ECR', BridgeProvider: 'aws', BridgeCall: 'describeRepositories',
+            BridgeArnIdentifier: 'repositoryArn', BridgeIdTemplate: '', BridgeResourceType: 'repository',
+            BridgeResourceNameIdentifier:'repositoryName' , BridgeExecutionService: 'ECR',
+            BridgeCollectionService: 'ecr', DataIdentifier: 'data',
         },
     'App Mesh':
         {
@@ -461,15 +462,6 @@ var serviceMap = {
             BridgeResourceNameIdentifier: 'EnvironmentName', BridgeExecutionService: 'ElasticBeanstalk',
             BridgeCollectionService: 'elasticbeanstalk', BridgeCall: 'describeEnvironments', DataIdentifier: 'data',
         },
-    'Elastic Transcoder':
-        {
-            enabled: true, isSingleSource: true, InvAsset: 'transcoder', InvService: 'elasticTranscoder',
-            InvResourceCategory: 'cloud_resources', InvResourceType: 'transcoder pipeline',
-            BridgeProvider: 'aws', BridgeServiceName: 'elastictranscoder', BridgePluginCategoryName: 'Elastic Transcoder',
-            BridgeArnIdentifier: 'Arn', BridgeIdTemplate: '', BridgeResourceType: 'pipeline',
-            BridgeResourceNameIdentifier: 'Name', BridgeExecutionService: 'Elastic Transcoder',
-            BridgeCollectionService: 'elastictranscoder', BridgeCall: 'listPipelines', DataIdentifier: 'data',
-        },
     'ELBv2':
         {
             enabled: true, isSingleSource: true, InvAsset: 'loadbalancer', InvService: 'elbv2',
@@ -557,7 +549,7 @@ var serviceMap = {
             InvResourceCategory: 'ai&ml', InvResourceType: 'Lookout Metrics',
             BridgeProvider: 'aws', BridgeServiceName: 'lookoutmetrics', BridgePluginCategoryName: 'AI & ML',
             BridgeArnIdentifier: 'AnomalyDetectorArn', BridgeIdTemplate: '',
-            BridgeResourceType: 'lookoutmetrics', BridgeResourceNameIdentifier: 'AnomalyDetectorName', BridgeExecutionService: 'AI & ML',
+            BridgeResourceType: 'AnomalyDetector', BridgeResourceNameIdentifier: 'AnomalyDetectorName', BridgeExecutionService: 'AI & ML',
             BridgeCollectionService: 'lookoutmetrics', BridgeCall: 'listAnomalyDetectors', DataIdentifier: 'data',
         },
         {
@@ -567,6 +559,123 @@ var serviceMap = {
             BridgeArnIdentifier: 'NotebookInstanceArn', BridgeIdTemplate: '', BridgeResourceType: 'notebook-instance',
             BridgeResourceNameIdentifier: 'NotebookInstanceName', BridgeExecutionService: 'AI & ML',
             BridgeCollectionService: 'sagemaker', BridgeCall: 'describeNotebookInstance', DataIdentifier: 'data',
+        },
+    ],
+    'Guard Duty':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'detector', InvService: 'guardduty',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'Guardduty Detector',
+            BridgeProvider: 'aws', BridgeServiceName: 'guardduty', BridgePluginCategoryName: 'GuardDuty',
+            BridgeArnIdentifier: '', BridgeIdTemplate: 'arn:aws:guardduty:{region}:{cloudAccount}:detector/{id}', BridgeResourceType: 'detector',
+            BridgeResourceNameIdentifier: 'id', BridgeExecutionService: 'GuardDuty',
+            BridgeCollectionService: 'guardduty', BridgeCall: 'getDetector', DataIdentifier: 'data',
+        },
+    'WorkSpaces':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'instance', InvService: 'workspaces',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'WorkSpace Instance',
+            BridgeProvider: 'aws', BridgeServiceName: 'workspaces', BridgePluginCategoryName: 'WorkSpaces',
+            BridgeArnIdentifier: '', BridgeIdTemplate: 'arn:aws:workspaces:{region}:{cloudAccount}:workspace/{name}', BridgeResourceType: 'workspace',
+            BridgeResourceNameIdentifier: 'WorkspaceId', BridgeExecutionService: 'WorkSpaces',
+            BridgeCollectionService: 'workspaces', BridgeCall: 'describeWorkspaces', DataIdentifier: 'data',
+        },
+    'Transfer':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'server', InvService: 'transfer',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'Transfer Server',
+            BridgeProvider: 'aws', BridgeServiceName: 'transfer', BridgePluginCategoryName: 'Transfer',
+            BridgeArnIdentifier: 'Arn', BridgeIdTemplate: '', BridgeResourceType: 'server',
+            BridgeResourceNameIdentifier: 'ServerId', BridgeExecutionService: 'Transfer',
+            BridgeCollectionService: 'transfer', BridgeCall: 'listServers', DataIdentifier: 'data',
+        },
+    'AppFlow':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'flow', InvService: 'appflow',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'Appflow',
+            BridgeProvider: 'aws', BridgeServiceName: 'appflow', BridgePluginCategoryName: 'AppFlow',
+            BridgeArnIdentifier: 'flowArn', BridgeIdTemplate: '', BridgeResourceType: 'flow',
+            BridgeResourceNameIdentifier: 'flowName', BridgeExecutionService: 'AppFlow',
+            BridgeCollectionService: 'appflow', BridgeCall: 'listFlows', DataIdentifier: 'data',
+        },
+    'Cognito':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'userpool', InvService: 'cognitoidentityserviceprovider',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'Cognito Userpool',
+            BridgeProvider: 'aws', BridgeServiceName: 'cognitoidentityserviceprovider', BridgePluginCategoryName: 'Cognito',
+            BridgeArnIdentifier: '', BridgeIdTemplate: 'arn:aws:cognito-idp:{region}:{cloudAccount}:userpool/{id}', BridgeResourceType: 'userpool',
+            BridgeResourceNameIdentifier: 'Id', BridgeExecutionService: 'Cognito',
+            BridgeCollectionService: 'cognitoidentityserviceprovider', BridgeCall: 'listUserPools', DataIdentifier: 'data',
+        },
+    'WAF':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'webacl', InvService: 'wafv2',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'Web ACL',
+            BridgeProvider: 'aws', BridgeServiceName: 'wafv2', BridgePluginCategoryName: 'WAF',
+            BridgeArnIdentifier: 'ARN', BridgeIdTemplate: '', BridgeResourceType: 'webacl',
+            BridgeResourceNameIdentifier: 'Id', BridgeExecutionService: 'WAF',
+            BridgeCollectionService: 'wafv2', BridgeCall: 'listWebACLs', DataIdentifier: 'data',
+        },
+    'Glue':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'glue', InvService: 'glue',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'Glue SecurityConfigurations',
+            BridgeProvider: 'aws', BridgeServiceName: 'glue', BridgePluginCategoryName: 'Glue',
+            BridgeArnIdentifier: '', BridgeIdTemplate: 'arn:aws:glue:{region}:{cloudAccount}:/securityConfiguration/{name}', BridgeResourceType: 'securityConfiguration',
+            BridgeResourceNameIdentifier: 'Name', BridgeExecutionService: 'Glue',
+            BridgeCollectionService: 'glue', BridgeCall: 'getSecurityConfigurations', DataIdentifier: 'data',
+        },
+    'ConfigService':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'configservice', InvService: 'configservice',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'ConfigService',
+            BridgeProvider: 'aws', BridgeServiceName: 'configservice', BridgePluginCategoryName: 'ConfigService',
+            BridgeArnIdentifier: 'ConfigRuleArn', BridgeIdTemplate: '', BridgeResourceType: 'config-rule',
+            BridgeResourceNameIdentifier: 'ConfigRuleName', BridgeExecutionService: 'ConfigService',
+            BridgeCollectionService: 'configservice', BridgeCall: 'describeConfigRules', DataIdentifier: 'data',
+        },
+    'Firehose':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'firehose', InvService: 'firehose',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'Firehose',
+            BridgeProvider: 'aws', BridgeServiceName: 'firehose', BridgePluginCategoryName: 'Firehose',
+            BridgeArnIdentifier: 'DeliveryStreamARN', BridgeIdTemplate: '', BridgeResourceType: 'deliverystream',
+            BridgeResourceNameIdentifier: 'DeliveryStreamName', BridgeExecutionService: 'Firehose',
+            BridgeCollectionService: 'firehose', BridgeCall: 'describeDeliveryStream', DataIdentifier: 'DeliveryStreamDescription',
+        },
+    'SES':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'ses', InvService: 'SES',
+            InvResourceCategory: 'cloud_resource', InvResourceType: 'ses_emails',
+            BridgeProvider: 'aws', BridgeServiceName: 'ses', BridgePluginCategoryName: 'SES',
+            BridgeArnIdentifier: '', BridgeIdTemplate: 'arn:aws:ses:{region}:{cloudAccount}:identity/{name}', BridgeResourceType: 'identity',
+            BridgeResourceNameIdentifier: 'identityName', BridgeExecutionService: 'SES',
+            BridgeCollectionService: 'ses', BridgeCall: 'getIdentityDkimAttributes', DataIdentifier: 'DkimAttributes',
+        },
+    'FSx':
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'filesystem', InvService: 'fsx',
+            InvResourceCategory: 'cloud_resources', InvResourceType: 'Fsx Filesystem',
+            BridgeProvider: 'aws', BridgeServiceName: 'fsx', BridgePluginCategoryName: 'FSx',
+            BridgeArnIdentifier: 'ResourceARN', BridgeIdTemplate: '', BridgeResourceType: 'file-system',
+            BridgeResourceNameIdentifier: 'FileSystemId', BridgeExecutionService: 'FSx',
+            BridgeCollectionService: 'fsx', BridgeCall: 'describeFileSystems', DataIdentifier: 'data',
+        },
+    'OpenSearch': [
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'domain', InvService: 'opensearch',
+            InvResourceCategory: 'database', InvResourceType: 'OpenSearch Domain',
+            BridgeProvider: 'aws', BridgeServiceName: 'opensearch', BridgePluginCategoryName: 'OpenSearch',
+            BridgeArnIdentifier: 'ARN', BridgeIdTemplate: '', BridgeResourceType: 'domain',
+            BridgeResourceNameIdentifier: 'DomainName', BridgeExecutionService: 'OpenSearch',
+            BridgeCollectionService: 'opensearch', BridgeCall: 'describeDomain', DataIdentifier: 'DomainStatus',
+        },
+        {
+            enabled: true, isSingleSource: true, InvAsset: 'collection', InvService: 'opensearch',
+            InvResourceCategory: 'database', InvResourceType: 'OpenSearch Serverless',
+            BridgeProvider: 'aws', BridgeServiceName: 'opensearchserverless', BridgePluginCategoryName: 'OpenSearch',
+            BridgeArnIdentifier: 'arn', BridgeIdTemplate: '', BridgeResourceType: 'collection',
+            BridgeResourceNameIdentifier: 'name', BridgeExecutionService: 'OpenSearch',
+            BridgeCollectionService: 'opensearchserverless', BridgeCall: 'listCollections', DataIdentifier: 'data',
         },
     ],
 };
@@ -616,6 +725,12 @@ var calls = {
         listServices: {
             property: 'ServiceSummaryList',
             paginate: 'NextToken'
+        }
+    },
+    Amp: {
+        listWorkspaces: {
+            property: 'workspaces',
+            paginate: 'nextToken'
         }
     },
     Appflow: {
@@ -755,6 +870,10 @@ var calls = {
         listDomains: {
             property: 'domains',
             paginate: 'nextToken'
+        },
+        listRepositories: {
+            property: 'repositories',
+            paginate: 'nextToken'
         }
     },
     CodeStar: {
@@ -766,6 +885,16 @@ var calls = {
     CodeBuild: {
         listProjects: {
             property: 'projects',
+            paginate: 'nextToken'
+        },
+        listBuilds: {
+            property: 'ids',
+            paginate: 'nextToken'
+        }
+    },
+    CodeCommit: {
+        listRepositories: {
+            property: 'repositories',
             paginate: 'nextToken'
         }
     },
@@ -879,6 +1008,9 @@ var calls = {
         listNotificationChannels: {
             property: 'Channels',
             paginate: 'NextToken'
+        },
+        describeServiceIntegration: {
+            property: 'ServiceIntegration'
         }
     },
     DirectConnect: {
@@ -902,6 +1034,16 @@ var calls = {
         describeReplicationInstances: {
             property: 'ReplicationInstances',
             paginate: 'Marker'
+        },
+        describeEndpoints: {
+            property: 'Endpoints',
+            paginate: 'Marker'
+        }
+    },
+    Drs: {
+        describeReplicationConfigurationTemplates: {
+            property: 'items',
+            paginate: 'nextToken'
         }
     },
     DocDB: {
@@ -918,6 +1060,10 @@ var calls = {
                     }
                 ]
             }
+        },
+        describeDBClusterSnapshots: {
+            property: 'DBClusterSnapshots',
+            paginate: 'Marker'
         }
     },
     DynamoDB: {
@@ -948,7 +1094,11 @@ var calls = {
             paginate: 'NextToken'
         },
         describeAddresses: {
-            property: 'Addresses'
+            property: 'Addresses',
+            override: true
+        },
+        describeRegions: {
+            property: 'Regions'
         },
         describeVolumes: {
             property: 'Volumes'
@@ -1100,6 +1250,10 @@ var calls = {
         describeReservedCacheNodes: {
             property: 'ReservedCacheNodes',
             paginate: 'Marker'
+        },
+        describeSnapshots: {
+            property: 'Snapshots',
+            paginate: 'Marker'
         }
     },
     ECR: {
@@ -1146,14 +1300,6 @@ var calls = {
             paginate: 'NextToken'
         }
     },
-    ElasticTranscoder: {
-        // TODO: Pagination via NextPageToken and PageToken
-        listPipelines: {
-            property: 'Pipelines',
-            paginate: 'NextPageToken',
-            paginateReqProp: 'PageToken'
-        }
-    },
     ELB: {
         describeLoadBalancers: {
             property: 'LoadBalancerDescriptions',
@@ -1170,11 +1316,6 @@ var calls = {
             paginateReqProp: 'Marker'
         },
         describeTargetGroups: {
-            property: 'TargetGroups',
-            paginate: 'NextMarker',
-            paginateReqProp: 'Marker'
-        },
-        describeTargetHealth: {
             property: 'TargetGroups',
             paginate: 'NextMarker',
             paginateReqProp: 'Marker'
@@ -1228,11 +1369,19 @@ var calls = {
         listForecastExportJobs: {
             property: 'ForecastExportJobs',
             paginate: 'NextToken'
+        },
+        listPredictors: {
+            property: 'Predictors',
+            paginate: 'NextToken'
         }
     },
     FSx: {
         describeFileSystems: {
             property: 'FileSystems',
+            paginate: 'NextToken'
+        },
+        describeBackups: {
+            property: 'Backups',
             paginate: 'NextToken'
         }
     },
@@ -1328,6 +1477,12 @@ var calls = {
         },
         generateCredentialReport: {
             override: true
+        },
+        listSAMLProviders: {
+            property: 'SAMLProviderList'
+        },
+        listOpenIDConnectProviders: {
+            property: 'OpenIDConnectProviderList'
         }
     },
     IoTSiteWise: {
@@ -1354,6 +1509,19 @@ var calls = {
         listDetectors: {
             property: 'DetectorIds',
             paginate: 'NextToken',
+        }
+    },
+    Macie2: {
+        getAutomatedDiscoveryConfiguration: {},
+    },
+    M2: {
+        listApplications: {
+            property: 'applications',
+            paginate: 'nextToken'
+        },
+        listEnvironments: {
+            property: 'environments',
+            paginate: 'nextToken'
         }
     },
     Kendra: {
@@ -1431,6 +1599,10 @@ var calls = {
         describeClusters: {
             property:'Clusters',
             paginate:'NextToken'
+        },
+        describeSnapshots: {
+            property: 'Snapshots',
+            paginate: 'NextToken'
         }
     },
     ManagedBlockchain: {
@@ -1459,6 +1631,10 @@ var calls = {
         describeDBInstances: {
             property: 'DBInstances',
             paginate: 'Marker'
+        },
+        describeDBClusterSnapshots: {
+            property: 'DBClusterSnapshots',
+            paginate: 'Marker'
         }
     },
     Organizations: {
@@ -1479,10 +1655,10 @@ var calls = {
             paginate: 'nextToken'
         }
     },
-    QLDB: {
-        listLedgers: {
-            property: 'Ledgers',
-            paginate: 'NextToken'
+    Personalize: {
+        listSolutions: {
+            property: 'solutions',
+            paginate: 'nextToken'
         }
     },
     RDS: {
@@ -1656,6 +1832,26 @@ var calls = {
                 State: 'Active'
             }
         },
+        listDocuments: {
+            property: 'DocumentIdentifiers',
+            paginate: 'NextToken',
+            params: {
+                Filters: [
+                    {
+                        Key: 'Owner',
+                        Values: [
+                            'Self'
+                        ]
+                    }
+                ]
+            }
+        },
+    },
+    StorageGateway: {
+        listGateways: {
+            property: 'Gateways',
+            paginate: 'Marker'
+        }
     },
     STS: {
         getCallerIdentity: {
@@ -1692,6 +1888,20 @@ var calls = {
     Translate: {
         listTextTranslationJobs: {
             property: 'TextTranslationJobPropertiesList',
+            paginate: 'NextToken'
+        },
+        listTerminologies: {
+            property: 'TerminologyPropertiesList',
+            paginate: 'NextToken'
+        }
+    },
+    TranscribeService: {
+        listTranscriptionJobs: {
+            property: 'TranscriptionJobSummaries',
+            paginate: 'NextToken'
+        },
+        listMedicalTranscriptionJobs: {
+            property: 'MedicalTranscriptionJobSummaries',
             paginate: 'NextToken'
         }
     },
@@ -1792,6 +2002,11 @@ var postcalls = [
                 filterKey: 'domain',
                 filterValue: 'name'
             },
+            getRepositoryPermissionsPolicy: {
+                reliesOnService: 'codeartifact',
+                reliesOnCall: 'listRepositories',
+                override: true
+            },
             sendIntegration: serviceMap['CodeArtifact']
         },
         ComputeOptimizer: {
@@ -1807,7 +2022,68 @@ var postcalls = [
             sendIntegration: serviceMap['Kinesis Video Streams']
         },
         SSM : {
+            describeDocumentPermission: {
+                reliesOnService: 'ssm',
+                reliesOnCall: 'listDocuments',
+                override: true
+            },
             sendIntegration: serviceMap['SSM']
+        },
+        StorageGateway: {
+            // Must stay first: the describe*FileShares calls below read its output
+            listFileShares: {
+                reliesOnService: 'storagegateway',
+                reliesOnCall: 'listGateways',
+                override: true
+            },
+            describeNFSFileShares: {
+                reliesOnService: 'storagegateway',
+                reliesOnCall: 'listFileShares',
+                override: true
+            },
+            describeSMBFileShares: {
+                reliesOnService: 'storagegateway',
+                reliesOnCall: 'listFileShares',
+                override: true
+            }
+        },
+        CodeCommit: {
+            getRepository: {
+                reliesOnService: 'codecommit',
+                reliesOnCall: 'listRepositories',
+                filterKey: 'repositoryName',
+                filterValue: 'repositoryName'
+            }
+        },
+        Personalize: {
+            describeSolution: {
+                reliesOnService: 'personalize',
+                reliesOnCall: 'listSolutions',
+                filterKey: 'solutionArn',
+                filterValue: 'solutionArn'
+            }
+        },
+        M2: {
+            getApplication: {
+                reliesOnService: 'm2',
+                reliesOnCall: 'listApplications',
+                filterKey: 'applicationId',
+                filterValue: 'applicationId'
+            },
+            getEnvironment: {
+                reliesOnService: 'm2',
+                reliesOnCall: 'listEnvironments',
+                filterKey: 'environmentId',
+                filterValue: 'environmentId'
+            }
+        },
+        Amp: {
+            describeWorkspace: {
+                reliesOnService: 'amp',
+                reliesOnCall: 'listWorkspaces',
+                filterKey: 'workspaceId',
+                filterValue: 'workspaceId'
+            }
         },
         Organizations:{
             sendIntegration: serviceMap['Organizations']
@@ -1818,6 +2094,21 @@ var postcalls = [
         IoTSiteWise: {
             sendIntegration: serviceMap['IoT SiteWise']
         },
+        Workspaces: {
+            sendIntegration: serviceMap['WorkSpaces']
+        },
+        Transfer: {
+            sendIntegration: serviceMap['Transfer']
+        },
+        Glue: {
+            sendIntegration: serviceMap['Glue'],
+        },
+        SecurityHub: {
+            sendIntegration: serviceMap['SecurityHub']
+        },
+        FSx:{
+            sendIntegration: serviceMap['FSx']
+        },
 
         ACM: {
             describeCertificate: {
@@ -1825,7 +2116,10 @@ var postcalls = [
                 reliesOnCall: 'listCertificates',
                 filterKey: 'CertificateArn',
                 filterValue: 'CertificateArn'
-            }
+            },
+            sendIntegration: {
+                enabled: true
+            },
         },
         AccessAnalyzer: {
             listFindings: {
@@ -1833,14 +2127,8 @@ var postcalls = [
                 reliesOnCall: 'listAnalyzers',
                 override: true
             },
-            listFindingsV2: {
-                reliesOnService: 'accessanalyzer',
-                reliesOnCall: 'listAnalyzers',
-                override: true
-            },
             sendIntegration: serviceMap['IAM'][0]
         },
-        
         APIGateway: {
             getStages: {
                 reliesOnService: 'apigateway',
@@ -1919,7 +2207,8 @@ var postcalls = [
                 reliesOnCall: 'listFlows',
                 filterKey: 'flowName',
                 filterValue: 'flowName'
-            }
+            },
+            sendIntegration: serviceMap['AppFlow']
         },
         Athena: {
             getWorkGroup: {
@@ -2108,7 +2397,8 @@ var postcalls = [
                 reliesOnCall: 'describeConfigRules',
                 filterKey: 'ConfigRuleName',
                 filterValue: 'ConfigRuleName'
-            }
+            },
+            sendIntegration: serviceMap['ConfigService']
         },
         CodeStar: {
             describeProject: {
@@ -2137,6 +2427,11 @@ var postcalls = [
                 reliesOnCall: 'batchGetProjects',
                 filterKey: 'resourceArn',
                 filterValue: 'arn'
+            },
+            batchGetBuilds: {
+                reliesOnService: 'codebuild',
+                reliesOnCall: 'listBuilds',
+                override: true
             },
             sendIntegration: serviceMap['CodeBuild']
         },
@@ -2183,6 +2478,12 @@ var postcalls = [
                 reliesOnCall: 'describeDBClusters',
                 filterKey: 'ResourceName',
                 filterValue: 'DBClusterArn'
+            },
+            describeDBClusterParameters: {
+                reliesOnService: 'docdb',
+                reliesOnCall: 'describeDBClusters',
+                filterKey: 'DBClusterParameterGroupName',
+                filterValue: 'DBClusterParameterGroup'
             },
             sendIntegration: serviceMap['DocumentDB']
         },
@@ -2233,7 +2534,8 @@ var postcalls = [
                 reliesOnCall: 'listDomainNames',
                 filterKey: 'DomainName',
                 filterValue: 'DomainName'
-            }
+            },
+            sendIntegration: serviceMap['OpenSearch'][0]
         },
         S3: {
             getBucketLogging: {
@@ -2348,7 +2650,8 @@ var postcalls = [
                 reliesOnCall: 'listUserPools',
                 filterKey: 'UserPoolId',
                 filterValue: 'Id'
-            }
+            },
+            sendIntegration: serviceMap['Cognito']
         },
         EC2: {
             describeSubnets: {
@@ -2394,9 +2697,7 @@ var postcalls = [
                 filterKey: 'resourceArn',
                 filterValue: 'repositoryArn'
             },
-            sendIntegration: {
-                enabled: true
-            }
+            sendIntegration: serviceMap['ECR']
         },
         ECRPUBLIC: {
             describeRepositories: {
@@ -2442,15 +2743,6 @@ var postcalls = [
                 override: true
             },
             sendIntegration: serviceMap['ElasticBeanstalk']
-        },
-        ElasticTranscoder: {
-            listJobsByPipeline:  {
-                reliesOnService: 'elastictranscoder',
-                reliesOnCall: 'listPipelines',
-                filterKey: 'PipelineId',
-                filterValue: 'Id'
-            },
-            sendIntegration: serviceMap['Elastic Transcoder']
         },
         ELB: {
             describeLoadBalancerPolicies: {
@@ -2540,6 +2832,12 @@ var postcalls = [
                 filterKey: 'DatasetArn',
                 filterValue: 'DatasetArn'
             },
+            describePredictor: {
+                reliesOnService: 'forecastservice',
+                reliesOnCall: 'listPredictors',
+                filterKey: 'PredictorArn',
+                filterValue: 'PredictorArn'
+            },
             sendIntegration: serviceMap['AI & ML'][2]
         },
         Glacier: {
@@ -2557,6 +2855,18 @@ var postcalls = [
                 reliesOnCall: 'listGroups',
                 filterKey: 'GroupName',
                 filterValue: 'GroupName'
+            },
+            getSAMLProvider: {
+                reliesOnService: 'iam',
+                reliesOnCall: 'listSAMLProviders',
+                filterKey: 'SAMLProviderArn',
+                filterValue: 'Arn'
+            },
+            getOpenIDConnectProvider: {
+                reliesOnService: 'iam',
+                reliesOnCall: 'listOpenIDConnectProviders',
+                filterKey: 'OpenIDConnectProviderArn',
+                filterValue: 'Arn'
             },
             listAttachedUserPolicies: {
                 reliesOnService: 'iam',
@@ -2651,7 +2961,8 @@ var postcalls = [
                 reliesOnService: 'firehose',
                 reliesOnCall: 'listDeliveryStreams',
                 override: true
-            }
+            },
+            sendIntegration: serviceMap['Firehose'],
         },
         KMS: {
             describeKey: {
@@ -2771,15 +3082,6 @@ var postcalls = [
                 filterKey: 'resourceArn',
                 filterValue: 'botAliasId'
             }
-        },
-        QLDB: {
-            describeLedger: {
-                reliesOnService: 'qldb',
-                reliesOnCall: 'listLedgers',
-                filterKey: 'Name',
-                filterValue: 'Name'
-            },
-            sendIntegration: serviceMap['QLDB']
         },
         ManagedBlockchain: {
             listMembers: {
@@ -2903,7 +3205,8 @@ var postcalls = [
                 reliesOnCall: 'listIdentities',
                 override: true,
                 rateLimit: 1000
-            }
+            },
+            sendIntegration: serviceMap['SES']
         },
         SNS: {
             getTopicAttributes: {
@@ -2957,7 +3260,8 @@ var postcalls = [
                 reliesOnService: 'wafv2',
                 reliesOnCall: 'listWebACLs',
                 override: true
-            }
+            },
+            sendIntegration: serviceMap['WAF']
         },
         GuardDuty: {
             getDetector: {
@@ -2980,6 +3284,7 @@ var postcalls = [
                 reliesOnCall: 'listDetectors',
                 override: true,
             },
+            sendIntegration: serviceMap['Guard Duty'],
         },
     },
     {
@@ -3136,7 +3441,8 @@ var postcalls = [
                 reliesOnService: 'opensearchserverless',
                 reliesOnCall: 'listNetworkSecurityPolicies',
                 override: true
-            }
+            },
+            sendIntegration: serviceMap['OpenSearch'][1]
         }
     }
 ];
